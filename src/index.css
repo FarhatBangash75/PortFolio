@@ -1,13 +1,296 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ===================================================
+   FUTURISTIC CYBERPUNK & GLASSMORPHISM DESIGN SYSTEM
+   Theme: Deep Navy/Black + Electric Blue, Cyan & Neon Violet
+=================================================== */
+
+:root {
+  --bg-deep: #030712;
+  --bg-surface: #0b0f19;
+  --bg-surface-elevated: #111827;
+  
+  --primary-cyan: #06b6d4;
+  --primary-sky: #38bdf8;
+  --primary-indigo: #6366f1;
+  --primary-purple: #a855f7;
+  --accent-pink: #ec4899;
+  --accent-emerald: #10b981;
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-neon: rgba(56, 189, 248, 0.28);
+  --card-glass: rgba(15, 23, 42, 0.65);
+  --card-glass-hover: rgba(30, 41, 59, 0.75);
+
+  --glow-cyan: 0 0 25px rgba(6, 182, 212, 0.35);
+  --glow-purple: 0 0 25px rgba(168, 85, 247, 0.35);
+  --glow-blue: 0 0 25px rgba(56, 189, 248, 0.35);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #38bdf8, #a855f7);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #06b6d4, #c084fc);
+}
+
+/* ----------------- Canvas & Background ----------------- */
+.futuristic-bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.futuristic-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Cyber Grid Overlay */
+.cyber-grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 85%);
+  pointer-events: none;
+}
+
+/* Vignette overlay */
+.futuristic-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, transparent 50%, rgba(3, 7, 18, 0.8) 100%);
+  pointer-events: none;
+}
+
+/* Floating 3D Geometric Accents */
+.geo-element {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.18;
+  filter: blur(1px);
+}
+
+.geo-cube-1 {
+  top: 15%;
+  right: 12%;
+  width: 120px;
+  height: 120px;
+  border: 1px solid #38bdf8;
+  transform: rotate(25deg) rotateX(45deg);
+  animation: floatGeometric 18s ease-in-out infinite alternate;
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+}
+
+.geo-sphere-1 {
+  bottom: 20%;
+  left: 8%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px dashed rgba(168, 85, 247, 0.4);
+  animation: floatGeometric2 22s ease-in-out infinite alternate;
+  box-shadow: inset 0 0 40px rgba(168, 85, 247, 0.15);
+}
+
+.geo-ring-1 {
+  top: 45%;
+  left: 48%;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  animation: spinSlow 40s linear infinite;
+}
+
+@keyframes floatGeometric {
+  0% { transform: translateY(0) rotate(25deg) rotateX(45deg); }
+  50% { transform: translateY(-30px) rotate(40deg) rotateX(60deg); }
+  100% { transform: translateY(20px) rotate(15deg) rotateX(30deg); }
+}
+
+@keyframes floatGeometric2 {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(35px) scale(1.08); }
+  100% { transform: translateY(-25px) scale(0.95); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ----------------- Custom Cursor ----------------- */
+.custom-cursor-dot {
+  position: fixed;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: #38bdf8;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.05s ease-out, background 0.2s;
+  box-shadow: 0 0 10px #38bdf8, 0 0 20px #38bdf8;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: -20px;
+  left: -20px;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(56, 189, 248, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transition: width 0.25s, height 0.25s, border-color 0.2s, top 0.25s, left 0.25s;
+}
+
+.custom-cursor-ring.cursor--hover {
+  top: -28px;
+  left: -28px;
+  width: 56px;
+  height: 56px;
+  border-color: rgba(168, 85, 247, 0.85);
+  background: rgba(168, 85, 247, 0.08);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+}
+
+.custom-cursor-dot.cursor--hover {
+  background: #a855f7;
+  box-shadow: 0 0 12px #a855f7;
+}
+
+.custom-cursor-ring.cursor--click {
+  transform: scale(0.85);
+  border-color: #06b6d4;
+}
+
+/* ----------------- Tilt & Magnetic Utilities ----------------- */
+.tilt-card-container {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.tilt-glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  transition: opacity 0.2s ease-out;
+}
+
+.magnetic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  will-change: transform;
+}
+
+/* ----------------- Glowing Badges & Tech Cards ----------------- */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 12px 40px 0 rgba(56, 189, 248, 0.15);
+}
+
+/* Glow gradient borders */
+.animated-glow-border {
+  position: relative;
+}
+.animated-glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #38bdf8);
+  background-size: 300% 300%;
+  border-radius: inherit;
+  z-index: -1;
+  animation: borderRotate 6s linear infinite;
+  opacity: 0.6;
+}
+@keyframes borderRotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Accessible reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .custom-cursor-dot, .custom-cursor-ring {
+    display: none !important;
+  }
 }

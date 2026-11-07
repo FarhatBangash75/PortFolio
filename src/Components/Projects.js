@@ -1,302 +1,347 @@
-import React, { useState, useEffect } from 'react'
-import './Project.css'
+import React, { useState, useEffect } from 'react';
+import './Project.css';
+import { TiltCard, MagneticButton } from './MotionUtils';
+import { 
+  ExternalLink, 
+  GitFork, 
+  Layers, 
+  Eye, 
+  Sparkles, 
+  ArrowUpRight, 
+  X, 
+  ChevronRight, 
+  ChevronLeft 
+} from 'lucide-react';
 
-import Forest_login from '../Components/Forest_login.png'
-import Forest_graph_pics from '../Components/Forest_graph_pics.png'
-import Forest_dashboard_Forms from '../Components/Forest_dashboard_Forms.png'
-import Forest_dashbord_grah from '../Components/Forest_dashboard_grah.png'
-import Forest_dashboard_minpage from '../Components/Forest_dashbord_minpage.png'
-import Shoba_bazer_main_pics from '../Components/Shoba_bazer_main_pics.png'
-import Shoba_bazer_overmainpage from '../Components/Shoba_bazer_overmainpage.png'
-import Shoba_pazer from '../Components/Shoba_pazer_login.png'
-import WSSC_swat_Login from '../Components/WSSC_swat_Login.png'
-import WSSC_SWAT_main from '../Components/WSSC_SWAT_main.png'
-import Bill_law_Firm from '../Components/Bill_law-Firm.png'
-import Bills_law_firm from '../Components/Bills_law_firm.png'
-import Medicin_AI from '../Components/Medicin_AI.png'
-import AI_based_plant_detection from '../Components/AI_based_plant_detection.png'
+import Forest_login from '../Components/Forest_login.png';
+import Forest_graph_pics from '../Components/Forest_graph_pics.png';
+import Forest_dashboard_Forms from '../Components/Forest_dashboard_Forms.png';
+import Forest_dashbord_grah from '../Components/Forest_dashboard_grah.png';
+import Forest_dashboard_minpage from '../Components/Forest_dashbord_minpage.png';
+import Shoba_bazer_main_pics from '../Components/Shoba_bazer_main_pics.png';
+import Shoba_bazer_overmainpage from '../Components/Shoba_bazer_overmainpage.png';
+import Shoba_pazer from '../Components/Shoba_pazer_login.png';
+import WSSC_swat_Login from '../Components/WSSC_swat_Login.png';
+import WSSC_SWAT_main from '../Components/WSSC_SWAT_main.png';
+import Bill_law_Firm from '../Components/Bill_law-Firm.png';
+import Bills_law_firm from '../Components/Bills_law_firm.png';
+import Medicin_AI from '../Components/Medicin_AI.png';
+import AI_based_plant_detection from '../Components/AI_based_plant_detection.png';
 
 const projects = [
   {
-    id: 1, num: '01',
+    id: 1,
+    num: '01',
     title: 'Forest Management Dashboard',
-    shortDesc: 'A comprehensive forest monitoring system with real-time analytics, health tracking, and form-based data management for environmental teams.',
-    tags: ['React', 'Dashboard', 'Analytics'],
-    color: '#22c55e',
+    category: 'Full Stack & Analytics',
+    shortDesc: 'A comprehensive forestry monitoring and analytical platform featuring real-time biometric metrics, tree health tracking, geographic forms, and live data telemetry for environmental teams.',
+    tags: ['React', 'Node.js', 'Chart.js', 'Express', 'MongoDB'],
+    accent: '#10b981',
+    github: 'https://github.com/farhatbangash75',
+    live: 'https://farhatbangash75.github.io/PortFolio/#/Project',
     screens: [
-      { label: 'Login Portal',     src: Forest_login },
-      { label: 'Graph Analytics',  src: Forest_graph_pics },
-      { label: 'Dashboard Forms',  src: Forest_dashboard_Forms },
-      { label: 'Dashboard Graphs', src: Forest_dashbord_grah },
-      { label: 'Main Dashboard',   src: Forest_dashboard_minpage },
+      { label: 'Main Overview Dashboard', src: Forest_dashboard_minpage },
+      { label: 'Login Authentication Portal', src: Forest_login },
+      { label: 'Graph Analytics Engine', src: Forest_graph_pics },
+      { label: 'Data Management Forms', src: Forest_dashboard_Forms },
+      { label: 'Ecosystem Graphs', src: Forest_dashbord_grah },
     ],
   },
   {
-    id: 2, num: '02',
-    title: 'Shoba Bazaar',
-    shortDesc: 'A full-featured e-commerce marketplace with product browsing, secure login, and vendor management built for local bazaar businesses.',
-    tags: ['React', 'E-Commerce', 'Authentication'],
-    color: '#f59e0b',
+    id: 2,
+    num: '02',
+    title: 'Medicine AI Healthcare Platform',
+    category: 'Generative AI & LLM',
+    shortDesc: 'An intelligent medical assistant powered by deep learning and natural language processing, delivering clinical symptom triage, drug-interaction evaluation, and tailored healthcare insights.',
+    tags: ['Generative AI', 'Python', 'LLMs', 'Prompt Engineering', 'React'],
+    accent: '#06b6d4',
+    github: 'https://github.com/farhatbangash75',
+    live: 'https://farhatbangash75.github.io/PortFolio/#/Project',
     screens: [
-      { label: 'Main Page',        src: Shoba_bazer_main_pics },
-      { label: 'Product Overview', src: Shoba_bazer_overmainpage },
-      { label: 'Login',            src: Shoba_pazer },
+      { label: 'AI Diagnostic Interface', src: Medicin_AI },
     ],
   },
   {
-    id: 3, num: '03',
-    title: 'WSSC Swat — Utility System',
-    shortDesc: 'Administrative platform for the Water Supply & Sanitation Company managing billing, staff roles, and operational dashboards.',
-    tags: ['React', 'Admin Panel', 'Management'],
-    color: '#3b82f6',
+    id: 3,
+    num: '03',
+    title: 'AI Plant Species & Disease Detection',
+    category: 'Computer Vision & AI',
+    shortDesc: 'State-of-the-art computer vision platform diagnosing foliar diseases and identifying agricultural plant specimens with convolutional neural networks and instant remediation guides.',
+    tags: ['Computer Vision', 'PyTorch/TensorFlow', 'Deep Learning', 'FastAPI'],
+    accent: '#84cc16',
+    github: 'https://github.com/farhatbangash75',
+    live: 'https://farhatbangash75.github.io/PortFolio/#/Project',
     screens: [
-      { label: 'Login Portal',   src: WSSC_swat_Login },
-      { label: 'Main Dashboard', src: WSSC_SWAT_main },
+      { label: 'Computer Vision Detection Console', src: AI_based_plant_detection },
     ],
   },
   {
-    id: 4, num: '04',
-    title: "Bill's Law Firm",
-    shortDesc: 'A professional legal services website with attorney profiles, practice area listings, and client consultation request flows.',
-    tags: ['React', 'UI Design', 'Legal'],
-    color: '#a78bfa',
+    id: 4,
+    num: '04',
+    title: 'Shoba Bazaar E-Commerce Ecosystem',
+    category: 'Full Stack Marketplace',
+    shortDesc: 'High-throughput multi-vendor digital commerce marketplace featuring secure JWT authentication, responsive catalogue browsing, real-time cart state, and merchant order management.',
+    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'REST API'],
+    accent: '#f59e0b',
+    github: 'https://github.com/farhatbangash75',
+    live: 'https://farhatbangash75.github.io/PortFolio/#/Project',
     screens: [
-      { label: 'Home Page',     src: Bill_law_Firm },
-      { label: 'Services View', src: Bills_law_firm },
+      { label: 'Marketplace Showcase', src: Shoba_bazer_main_pics },
+      { label: 'Product Explorer Page', src: Shoba_bazer_overmainpage },
+      { label: 'Vendor Secure Portal', src: Shoba_pazer },
     ],
   },
   {
-    id: 5, num: '05',
-    title: 'Medicine AI',
-    shortDesc: 'An AI-driven health assistant using machine learning to deliver symptom analysis, health insights, and personalized medical guidance.',
-    tags: ['AI/ML', 'Healthcare', 'NLP'],
-    color: '#06b6d4',
+    id: 5,
+    num: '05',
+    title: 'WSSC Swat Enterprise Utility System',
+    category: 'Enterprise Admin Panel',
+    shortDesc: 'Mission-critical administrative management portal for the Water Supply & Sanitation Company, handling consumer utility billing, staff permissioning, and regional operational workflows.',
+    tags: ['React', 'Enterprise UI', 'Role Auth', 'PostgreSQL'],
+    accent: '#3b82f6',
+    github: 'https://github.com/farhatbangash75',
+    live: 'https://farhatbangash75.github.io/PortFolio/#/Project',
     screens: [
-      { label: 'AI Interface', src: Medicin_AI },
+      { label: 'Main Operational Command Center', src: WSSC_SWAT_main },
+      { label: 'Administrative Portal Login', src: WSSC_swat_Login },
     ],
   },
   {
-    id: 6, num: '06',
-    title: 'AI Plant Detection',
-    shortDesc: 'A computer vision system that identifies plant species and detects diseases from images, helping farmers diagnose crop health instantly.',
-    tags: ['AI/ML', 'Computer Vision', 'TensorFlow'],
-    color: '#84cc16',
+    id: 6,
+    num: '06',
+    title: "Bill's Legal Consultancy Firm",
+    category: 'Corporate Web UI',
+    shortDesc: 'Sophisticated digital web presence for a premier legal counsel agency, featuring practice area dossiers, partner profiles, and automated consultation booking pipelines.',
+    tags: ['React', 'Modern UI/UX', 'Glassmorphism', 'Responsive'],
+    accent: '#a855f7',
+    github: 'https://github.com/farhatbangash75',
+    live: 'https://farhatbangash75.github.io/PortFolio/#/Project',
     screens: [
-      { label: 'Detection Interface', src: AI_based_plant_detection },
+      { label: 'Corporate Front Page', src: Bill_law_Firm },
+      { label: 'Practice Areas & Dossier', src: Bills_law_firm },
     ],
   },
-]
+];
 
-/* ── Lightbox ────────────────────────────────── */
-function Lightbox({ src, label, color, onClose }) {
+/* ── High-Tech Modal Lightbox ────────────────────────────────── */
+function Lightbox({ screens, activeIndex, onClose, onChangeIndex }) {
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight') onChangeIndex((activeIndex + 1) % screens.length);
+      if (e.key === 'ArrowLeft') onChangeIndex((activeIndex - 1 + screens.length) % screens.length);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
     return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [onClose])
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [activeIndex, screens.length, onClose, onChangeIndex]);
+
+  const current = screens[activeIndex];
 
   return (
-    <div className="lb-overlay" onClick={onClose}>
-      <div className="lb-bar" onClick={e => e.stopPropagation()}>
-        <div className="lb-bar-label">
-          <span className="lb-bar-dot" style={{ background: color }} />
-          {label}
-        </div>
-        <button className="lb-close" onClick={onClose}>✕</button>
-      </div>
-
-      <div className="lb-img-wrap" onClick={e => e.stopPropagation()}>
-        <div className="lb-chrome-top" style={{ borderBottomColor: color + '33' }}>
-          <div className="lb-chrome-dots">
-            <span style={{ background: '#ff5f57' }} />
-            <span style={{ background: '#febc2e' }} />
-            <span style={{ background: '#28c840' }} />
+    <div className="pj-lightbox" onClick={onClose}>
+      <div className="pj-lb-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="pj-lb-header">
+          <div className="pj-lb-info">
+            <span className="pj-lb-num">{activeIndex + 1} / {screens.length}</span>
+            <span className="pj-lb-title">{current.label}</span>
           </div>
-          <div className="lb-chrome-url">
-            <span className="lb-chrome-dot" style={{ background: color }} />
-            myapp.dev/{label.toLowerCase().replace(/\s/g, '-')}
+          <button className="pj-lb-close" onClick={onClose} aria-label="Close Preview">
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="pj-lb-viewport">
+          <img src={current.src} alt={current.label} className="pj-lb-image" />
+          
+          {screens.length > 1 && (
+            <>
+              <button
+                className="pj-lb-nav pj-lb-nav--prev"
+                onClick={() => onChangeIndex((activeIndex - 1 + screens.length) % screens.length)}
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={24} />
+              </button>
+              <button
+                className="pj-lb-nav pj-lb-nav--next"
+                onClick={() => onChangeIndex((activeIndex + 1) % screens.length)}
+                aria-label="Next image"
+              >
+                <ChevronRight size={24} />
+              </button>
+            </>
+          )}
+        </div>
+
+        {screens.length > 1 && (
+          <div className="pj-lb-thumbs">
+            {screens.map((s, idx) => (
+              <button
+                key={idx}
+                className={`pj-lb-thumb-btn ${idx === activeIndex ? 'pj-lb-thumb-btn--active' : ''}`}
+                onClick={() => onChangeIndex(idx)}
+              >
+                <img src={s.src} alt={s.label} className="pj-lb-thumb-img" />
+              </button>
+            ))}
           </div>
-        </div>
-
-        <img src={src} alt={label} className="lb-img" />
-
-        <div className="lb-chrome-bot" style={{ borderTopColor: color + '22' }}>
-          <div className="lb-chrome-bar" />
-          <div className="lb-chrome-status" style={{ background: color }} />
-        </div>
+        )}
       </div>
-
-      <p className="lb-hint">Press Esc or click outside to close</p>
     </div>
-  )
+  );
 }
 
-/* ── Browser frame card ──────────────────────── */
-function BrowserFrame({ src, label, color, featured, onOpen }) {
+function ProjectCard({ project, onOpenLightbox }) {
+  const [activeScreenIndex, setActiveScreenIndex] = useState(0);
+  const currentScreen = project.screens[activeScreenIndex];
+
   return (
-    <div
-      className={`bf-wrap ${featured ? 'bf-wrap--featured' : ''}`}
-      onClick={onOpen}
-      title="Click to view full image"
+    <TiltCard
+      className="pj-cyber-card"
+      maxTilt={8}
+      style={{ '--pj-accent': project.accent }}
     >
-      <div className="bf-zoom-hint">
-        <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-          <circle cx="5" cy="5" r="4" stroke="#94a3b8" strokeWidth="1.5"/>
-          <path d="M8.5 8.5L11 11" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M5 3v4M3 5h4" stroke="#94a3b8" strokeWidth="1.2" strokeLinecap="round"/>
-        </svg>
-        Expand
-      </div>
+      <div className="pj-card-glow-bar" />
 
-      <div className="bf-topbar">
-        <div className="bf-dots">
-          <span className="bf-dot bf-dot--r" />
-          <span className="bf-dot bf-dot--y" />
-          <span className="bf-dot bf-dot--g" />
+      {/* Screen Preview Container */}
+      <div className="pj-img-box">
+        <img
+          src={currentScreen.src}
+          alt={currentScreen.label}
+          className="pj-img"
+        />
+        <div className="pj-img-gradient-overlay" />
+
+        {/* View Fullscreen Overlay Trigger */}
+        <button
+          className="pj-img-inspect-btn"
+          onClick={() => onOpenLightbox(project.screens, activeScreenIndex)}
+        >
+          <Eye size={18} />
+          <span>Interactive Preview</span>
+        </button>
+
+        {/* Category Tag */}
+        <div className="pj-cat-badge">
+          {project.category}
         </div>
-        <div className="bf-urlbar">
-          <span className="bf-dot-sm" style={{ background: color }} />
-          <span className="bf-url">myapp.dev/{label.toLowerCase().replace(/\s/g, '-')}</span>
+      </div>
+
+      {/* Gallery Selector Pills if project has multiple screens */}
+      {project.screens.length > 1 && (
+        <div className="pj-screen-tabs">
+          {project.screens.map((sc, idx) => (
+            <button
+              key={idx}
+              className={`pj-tab-pill ${idx === activeScreenIndex ? 'pj-tab-pill--active' : ''}`}
+              onClick={() => setActiveScreenIndex(idx)}
+            >
+              {sc.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Card Content */}
+      <div className="pj-card-body">
+        <div className="pj-card-top-row">
+          <span className="pj-number">{project.num}</span>
+          <div className="pj-card-actions">
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="pj-action-btn"
+              title="GitHub Source"
+            >
+              <GitFork size={17} />
+            </a>
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="pj-action-btn pj-action-btn--primary"
+              title="Live Demo"
+            >
+              <ExternalLink size={17} />
+            </a>
+          </div>
+        </div>
+
+        <h3 className="pj-title">{project.title}</h3>
+        <p className="pj-desc">{project.shortDesc}</p>
+
+        {/* Tech Badges */}
+        <div className="pj-tags">
+          {project.tags.map((tag) => (
+            <span key={tag} className="pj-tag">
+              {tag}
+            </span>
+          ))}
         </div>
       </div>
-
-      <div className="bf-screen">
-        <img src={src} alt={label} className="bf-img" />
-        <div className="bf-label" style={{ background: color + 'cc' }}>{label}</div>
-      </div>
-
-      <div className="bf-bottombar">
-        <div className="bf-progress" />
-        <div className="bf-status-dot" style={{ background: color }} />
-      </div>
-    </div>
-  )
+    </TiltCard>
+  );
 }
 
-/* ── Main component ──────────────────────────── */
 function Projects() {
-  const [expanded, setExpanded] = useState(null)
-  const [lightbox, setLightbox] = useState(null)
+  const [lightboxData, setLightboxData] = useState(null);
+
+  const handleOpenLightbox = (screens, activeIndex) => {
+    setLightboxData({ screens, activeIndex });
+  };
+
+  const handleCloseLightbox = () => {
+    setLightboxData(null);
+  };
+
+  const handleChangeIndex = (newIndex) => {
+    setLightboxData((prev) => ({ ...prev, activeIndex: newIndex }));
+  };
 
   return (
-    <div className="pp-root">
-      {lightbox && (
+    <div className="pj-root">
+      {/* Lightbox Modal */}
+      {lightboxData && (
         <Lightbox
-          src={lightbox.src}
-          label={lightbox.label}
-          color={lightbox.color}
-          onClose={() => setLightbox(null)}
+          screens={lightboxData.screens}
+          activeIndex={lightboxData.activeIndex}
+          onClose={handleCloseLightbox}
+          onChangeIndex={handleChangeIndex}
         />
       )}
 
-      <div className="pp-header">
-        <div className="pp-badge">
-          <span className="pp-badge-dot" />
-          Selected Work
+      {/* Page Header */}
+      <div className="pj-header">
+        <div className="pj-badge">
+          <Sparkles size={14} />
+          <span>Curated Portfolio</span>
         </div>
-        <h1 className="pp-title">Projects</h1>
-        <p className="pp-subtitle">
-          Real-world applications — from AI tools to e-commerce platforms and utility management systems.
+        <h1 className="pj-heading">
+          Featured <span className="pj-gradient-text">Engineering Projects</span>
+        </h1>
+        <p className="pj-subtitle">
+          From production full-stack systems to intelligent deep learning and Generative AI engines. 
+          Built with robust architectures, high precision, and fluid user experiences.
         </p>
       </div>
 
-      <div className="pp-list">
-        {projects.map((p, pi) => {
-          const isOpen = expanded === p.id
-          const isEven = pi % 2 === 0
-
-          return (
-            <div
-              key={p.id}
-              className={`pp-item ${isOpen ? 'pp-item--open' : ''}`}
-              style={{ '--c': p.color }}
-            >
-              <div className="pp-row" onClick={() => setExpanded(isOpen ? null : p.id)}>
-                <span className="pp-num">{p.num}</span>
-                <h2 className="pp-name">{p.title}</h2>
-                <div className="pp-tags">
-                  {p.tags.map(t => (
-                    <span key={t} className="pp-tag"
-                      style={{ color: p.color, background: p.color + '15' }}>{t}</span>
-                  ))}
-                </div>
-                <div
-                  className={`pp-chevron ${isOpen ? 'pp-chevron--open' : ''}`}
-                  style={{ borderColor: p.color + '44', background: isOpen ? p.color + '18' : 'transparent' }}
-                >
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M2 4L6 8L10 4" stroke={p.color} strokeWidth="1.5"
-                      strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-              </div>
-
-              {isOpen && (
-                <div className="pp-panel">
-                  <div className="pp-glow-line"
-                    style={{ background: `linear-gradient(90deg, transparent, ${p.color}, transparent)` }} />
-
-                  <div className={`pp-content ${isEven ? '' : 'pp-content--flip'}`}>
-                    <div className="pp-info">
-                      <p className="pp-desc">{p.shortDesc}</p>
-                      <ul className="pp-meta">
-                        <li>
-                          <span className="pp-meta-dot" style={{ background: p.color }} />
-                          {p.screens.length} screen{p.screens.length > 1 ? 's' : ''} — click any to view full
-                        </li>
-                        <li>
-                          <span className="pp-meta-dot" style={{ background: p.color }} />
-                          Built with {p.tags.join(', ')}
-                        </li>
-                      </ul>
-                      <div className="pp-stack"
-                        style={{ borderColor: p.color + '25', background: p.color + '08' }}>
-                        <div className="pp-stack-head" style={{ color: p.color }}>
-                          <span className="pp-stack-sq" style={{ background: p.color }} />
-                          Stack
-                        </div>
-                        {p.tags.map(t => (
-                          <div key={t} className="pp-stack-item">— {t}</div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="pp-gallery">
-                      <BrowserFrame
-                        src={p.screens[0].src}
-                        label={p.screens[0].label}
-                        color={p.color}
-                        featured
-                        onOpen={() => setLightbox({ src: p.screens[0].src, label: p.screens[0].label, color: p.color })}
-                      />
-                      {p.screens.length > 1 && (
-                        <div className="pp-thumbs"
-                          style={{ gridTemplateColumns: `repeat(${Math.min(p.screens.length - 1, 4)}, 1fr)` }}>
-                          {p.screens.slice(1).map((s, i) => (
-                            <BrowserFrame
-                              key={i}
-                              src={s.src}
-                              label={s.label}
-                              color={p.color}
-                              onOpen={() => setLightbox({ src: s.src, label: s.label, color: p.color })}
-                            />
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          )
-        })}
+      {/* Projects Grid */}
+      <div className="pj-grid">
+        {projects.map((proj) => (
+          <ProjectCard
+            key={proj.id}
+            project={proj}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        ))}
       </div>
     </div>
-  )
+  );
 }
 
-export default Projects
+export default Projects;

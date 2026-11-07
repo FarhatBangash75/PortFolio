@@ -1,10 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import './Home.css';
-import pics from './pics.jpeg';
 import Farhat from './Farhat.jpeg';
 import { useNavigate } from 'react-router-dom';
+import { TiltCard, MagneticButton } from './MotionUtils';
+import { 
+  Terminal, 
+  Cpu, 
+  Sparkles, 
+  ArrowRight, 
+  Briefcase, 
+  FolderGit2, 
+  Award,
+  Layers,
+  Bot,
+  BrainCircuit,
+  Code2,
+  Database
+} from 'lucide-react';
 
-const roles = ['Generative AI Engineer', 'Full Stack Developer', 'ML & Deep Learning'];
+const roles = [
+  'Full Stack Developer',
+  'Generative AI Engineer',
+  'Team Lead @ Virtual Code Tech',
+  'LLM & Agentic AI Specialist'
+];
 
 function Home() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -17,13 +36,13 @@ function Home() {
     let timeout;
     if (typing) {
       if (displayed.length < current.length) {
-        timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 60);
+        timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 55);
       } else {
-        timeout = setTimeout(() => setTyping(false), 2000);
+        timeout = setTimeout(() => setTyping(false), 2200);
       }
     } else {
       if (displayed.length > 0) {
-        timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 35);
+        timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 30);
       } else {
         setRoleIndex((i) => (i + 1) % roles.length);
         setTyping(true);
@@ -34,97 +53,135 @@ function Home() {
 
   return (
     <div className="hm-root">
-      {/* Background glow orbs */}
-      <div className="hm-orb hm-orb--1" />
-      <div className="hm-orb hm-orb--2" />
-
       <div className="hm-inner">
 
         {/* ── Left content ── */}
         <div className="hm-left">
 
-          {/* Logo chip */}
-          <div className="hm-logo-chip">
-            <img src={pics} alt="logo" className="hm-logo" />
-            <span>Portfolio</span>
+          {/* Futuristic Status Badge */}
+          <div className="hm-status-chip">
+            <span className="hm-status-pulse">
+              <span className="hm-status-ping" />
+              <span className="hm-status-core" />
+            </span>
+            <span className="hm-status-org">Team Lead @ Virtual Code Tech</span>
+            <span className="hm-status-sep">/</span>
+            <span className="hm-status-sub">AI &amp; Full Stack</span>
           </div>
 
-          <p className="hm-greeting">Hello, I'm</p>
-          <h1 className="hm-name">Farhat Irshad</h1>
+          <div className="hm-greeting-row">
+            <Terminal size={18} className="hm-term-icon" />
+            <p className="hm-greeting">System Online &bull; Welcome</p>
+          </div>
 
-          {/* Animated role */}
+          <h1 className="hm-name">
+            Farhat <span className="hm-gradient-text">Irshad</span>
+          </h1>
+
+          {/* Animated role with terminal styling */}
           <div className="hm-role-wrap">
-            <span className="hm-role-cursor" />
-            <span className="hm-role">{displayed}<span className="hm-caret">|</span></span>
+            <span className="hm-role-prefix">&gt;</span>
+            <span className="hm-role">{displayed}</span>
+            <span className="hm-caret">_</span>
           </div>
 
           <p className="hm-desc">
-            I build exceptional web experiences — from pixel-perfect frontends to
-            scalable backends. I also engineer{' '}
-            <span className="hm-em">professional Machine Learning</span> and{' '}
-            <span className="hm-em">Deep Learning models</span>, and integrate
-            cutting-edge <span className="hm-em">Generative AI</span> into real-world products.
+            Architecting next-generation intelligent applications. As a{' '}
+            <strong className="hm-bold-tag">Full Stack Developer</strong> and{' '}
+            <strong className="hm-bold-tag">Generative AI Engineer</strong>, I lead high-performance 
+            engineering teams at <strong className="hm-bold-corp">Virtual Code Tech</strong>, 
+            turning complex LLM architectures, Autonomous Agents, and cloud ecosystems into 
+            world-class digital products.
           </p>
 
-          {/* Stats row */}
+          {/* Stats Glass Cards */}
           <div className="hm-stats">
-            <div className="hm-stat">
-              <span className="hm-stat-n">6+</span>
-              <span className="hm-stat-l">Projects</span>
-            </div>
-            <div className="hm-stat-div" />
-            <div className="hm-stat">
-              <span className="hm-stat-n">2+</span>
-              <span className="hm-stat-l">Years Exp.</span>
-            </div>
-            <div className="hm-stat-div" />
-            <div className="hm-stat">
-              <span className="hm-stat-n">3</span>
-              <span className="hm-stat-l">Domains</span>
-            </div>
+            <TiltCard className="hm-stat-card" maxTilt={8}>
+              <div className="hm-stat-icon-wrap">
+                <FolderGit2 size={20} className="hm-stat-icon" />
+              </div>
+              <div className="hm-stat-info">
+                <span className="hm-stat-n">10+</span>
+                <span className="hm-stat-l">Production Apps</span>
+              </div>
+            </TiltCard>
+
+            <TiltCard className="hm-stat-card" maxTilt={8}>
+              <div className="hm-stat-icon-wrap">
+                <Award size={20} className="hm-stat-icon" />
+              </div>
+              <div className="hm-stat-info">
+                <span className="hm-stat-n">Team Lead</span>
+                <span className="hm-stat-l">Virtual Code Tech</span>
+              </div>
+            </TiltCard>
+
+            <TiltCard className="hm-stat-card" maxTilt={8}>
+              <div className="hm-stat-icon-wrap">
+                <BrainCircuit size={20} className="hm-stat-icon" />
+              </div>
+              <div className="hm-stat-info">
+                <span className="hm-stat-n">GenAI &amp; LLM</span>
+                <span className="hm-stat-l">Agentic RAG Workflows</span>
+              </div>
+            </TiltCard>
           </div>
 
-          {/* Buttons */}
+          {/* Action Buttons */}
           <div className="hm-btns">
-            <button className="hm-btn hm-btn--primary" onClick={() => navigate('/Projects')}>
-              <svg viewBox="0 0 20 20" fill="none" className="hm-btn-icon">
-                <path d="M3 4h14M3 8h10M3 12h12M3 16h8" stroke="#fff" strokeWidth="1.6" strokeLinecap="round"/>
-              </svg>
-              View Projects
-            </button>
-            <button className="hm-btn hm-btn--secondary" onClick={() => navigate('/Contacts')}>
-              <svg viewBox="0 0 20 20" fill="none" className="hm-btn-icon">
-                <path d="M2 4h16v12H2V4zm0 0l8 7 8-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-              </svg>
-              Contact Me
-            </button>
+            <MagneticButton className="hm-btn hm-btn--primary" onClick={() => navigate('/Project')}>
+              <span>Explore Projects</span>
+              <ArrowRight size={17} className="hm-btn-arr" />
+            </MagneticButton>
+
+            <MagneticButton className="hm-btn hm-btn--secondary" onClick={() => navigate('/Contacts')}>
+              <Briefcase size={16} className="hm-btn-icon-sub" />
+              <span>Get In Touch</span>
+            </MagneticButton>
           </div>
 
         </div>
 
-        {/* ── Right — photo ── */}
+        {/* ── Right — Futuristic Profile ── */}
         <div className="hm-right">
-          <div className="hm-photo-ring">
+          <TiltCard className="hm-avatar-card" maxTilt={14}>
+            
+            {/* Cyber Halo Animated Borders */}
+            <div className="hm-cyber-halo" />
+            <div className="hm-cyber-halo-outer" />
+
             <div className="hm-photo-inner">
-              <img src={Farhat} alt="Farhat Irshad" className="hm-photo" />
+              <img src={Farhat} alt="Farhat Irshad - Team Lead & AI Engineer" className="hm-photo" />
+              <div className="hm-photo-scanline" />
+              <div className="hm-photo-overlay" />
             </div>
-          </div>
 
-          {/* Floating badges */}
-          <div className="hm-badge hm-badge--tl">
-            <svg viewBox="0 0 16 16" fill="none" className="hm-badge-icon">
-              <circle cx="8" cy="8" r="6" stroke="#22c55e" strokeWidth="1.4"/>
-              <path d="M5 8l2 2 4-4" stroke="#22c55e" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-            Available for hire
-          </div>
+            {/* Orbiting Tech Icons */}
+            <div className="hm-orbit-node hm-orbit--1" title="Generative AI">
+              <Sparkles size={18} />
+            </div>
+            <div className="hm-orbit-node hm-orbit--2" title="Full Stack Web">
+              <Code2 size={18} />
+            </div>
+            <div className="hm-orbit-node hm-orbit--3" title="LLM & Agentic AI">
+              <Bot size={18} />
+            </div>
+            <div className="hm-orbit-node hm-orbit--4" title="Cloud & Databases">
+              <Database size={18} />
+            </div>
 
-          <div className="hm-badge hm-badge--br">
-            <svg viewBox="0 0 16 16" fill="none" className="hm-badge-icon">
-              <path d="M8 2l1.5 3.5L13 6l-2.5 2.5.6 3.5L8 10.5 4.9 12l.6-3.5L3 6l3.5-.5z" stroke="#a855f7" strokeWidth="1.2" strokeLinejoin="round"/>
-            </svg>
-            Gen AI Engineer
-          </div>
+            {/* Floating Glass Badges */}
+            <div className="hm-badge hm-badge--tl">
+              <div className="hm-badge-indicator" />
+              <span>Team Lead @ Virtual Code Tech</span>
+            </div>
+
+            <div className="hm-badge hm-badge--br">
+              <Cpu size={16} className="hm-badge-icon-genai" />
+              <span>Agentic AI &amp; Full Stack</span>
+            </div>
+
+          </TiltCard>
         </div>
 
       </div>
