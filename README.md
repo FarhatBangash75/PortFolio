@@ -1,70 +1,55 @@
-# Getting Started with Create React App
+# Farhat Irshad — Software Engineer & AI Developer Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Modern, responsive portfolio website for **Farhat Irshad** — Software Engineer, Agentic AI Developer, Generative AI Engineer, and Full-Stack Developer (Team Lead @ Virtual Code Tech).
 
-## Available Scripts
+## Architecture Overview
 
-In the project directory, you can run:
+- **Frontend (`src/`)**: React 19 SPA with React Router, modular section architecture (`HeroSection`, `AboutSection`, `SkillsSection`, `ProjectsSection`, `ContactSection`), centralized data (`src/data/portfolioData.js`), interactive project showcase modal, WhatsApp deep-link (`+923075981461`), and responsive dark-glass UI.
+- **Backend Email API (`server/`)**: Express + Nodemailer service (`POST /api/contact`) with CORS origin controls, Helmet security headers, IP rate limiting, honeypot spam filtering, duplicate submission protection, and direct Gmail SMTP delivery to `farhatirshat4347855@gmail.com`.
 
-### `npm start`
+## Running Locally
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 1. Configure Gmail Delivery (Backend API)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+cd server
+npm install
+cp .env.example .env
+```
 
-### `npm test`
+Edit `server/.env` and set your Google App Password:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```env
+PORT=5050
+GMAIL_USER=farhatirshat4347855@gmail.com
+GMAIL_APP_PASSWORD=your_16_char_gmail_app_password
+CONTACT_RECIPIENT=farhatirshat4347855@gmail.com
+ALLOWED_ORIGIN=http://localhost:3000,https://farhatbangash75.github.io
+```
 
-### `npm run build`
+Start the backend API:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 2. Run the Frontend
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+In the `PortFolio` directory:
 
-### `npm run eject`
+```bash
+npm install
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The React dev server proxies `/api/contact` requests to `http://localhost:5050`.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Optional Static Hosting Fallback (EmailJS)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+If deploying purely as a static site (such as GitHub Pages) without a hosted Node.js backend, copy `.env.example` to `.env` in the `PortFolio` directory and configure `REACT_APP_EMAILJS_SERVICE_ID`, `REACT_APP_EMAILJS_TEMPLATE_ID`, and `REACT_APP_EMAILJS_PUBLIC_KEY`. Never place Gmail passwords or private API secrets in frontend environment variables.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Verification Commands
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Backend API checks: `cd server && node verifyApi.js`
+- Frontend tests: `npm test -- --watchAll=false`
+- Production build: `npm run build`

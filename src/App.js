@@ -1,40 +1,51 @@
 import React from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
-
-import Home from './Components/Home';
-import About from './Components/About';
-import Project from './Components/Projects';
-import Contacts from './Components/Contacts';
-import Skills from './Components/Skills';
-import Headers from './Components/Headers';
-import FuturisticBackground from './Components/FuturisticBackground';
-import CustomCursor from './Components/CustomCursor';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { MessageCircle } from 'lucide-react';
+import AmbientBackground from './Components/common/AmbientBackground';
+import Navbar from './Components/layout/Navbar';
+import Footer from './Components/layout/Footer';
+import HomePage from './pages/HomePage';
+import AboutSection from './Components/sections/AboutSection';
+import SkillsSection from './Components/sections/SkillsSection';
+import ProjectsSection from './Components/sections/ProjectsSection';
+import ContactSection from './Components/sections/ContactSection';
+import { PROFILE } from './data/portfolioData';
 import './App.css';
 
 function App() {
-  const location = useLocation();
-
   return (
     <div className="app-main-layout">
-      {/* Interactive Cyber Background Canvas & Light Beams */}
-      <FuturisticBackground />
+      <AmbientBackground />
+      <Navbar />
 
-      {/* Futuristic Desktop Custom Cursor */}
-      <CustomCursor />
-
-      {/* Navigation Bar */}
-      <Headers />
-
-      {/* Dynamic Page Container with Route Transitions */}
-      <main className="app-page-wrapper" key={location.pathname}>
+      <main className="app-page-wrapper">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/About" element={<About />} />
-          <Route path="/Skills" element={<Skills />} />
-          <Route path="/Project" element={<Project />} />
-          <Route path="/Contacts" element={<Contacts />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutSection compactTop />} />
+          <Route path="/About" element={<AboutSection compactTop />} />
+          <Route path="/skills" element={<SkillsSection compactTop />} />
+          <Route path="/Skills" element={<SkillsSection compactTop />} />
+          <Route path="/projects" element={<ProjectsSection compactTop />} />
+          <Route path="/Project" element={<ProjectsSection compactTop />} />
+          <Route path="/contact" element={<ContactSection compactTop />} />
+          <Route path="/Contacts" element={<ContactSection compactTop />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+
+      <Footer />
+
+      <a
+        href={PROFILE.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="floating-whatsapp"
+        aria-label="Chat with Farhat Irshad on WhatsApp"
+        title="Chat on WhatsApp (+92 307 5981461)"
+      >
+        <MessageCircle size={20} />
+        <span className="floating-whatsapp-label">WhatsApp</span>
+      </a>
     </div>
   );
 }
